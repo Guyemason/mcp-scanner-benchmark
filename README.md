@@ -55,6 +55,7 @@ Known MCP Test Cases
 Precision / Recall / F1
 False Positives / Variance
 
+```
 
 Project Scope
 The benchmark is planned to include:
@@ -92,6 +93,7 @@ The infrastructure will include:
 - Fake/non-production secrets
 Vulnerable environments will not contain real credentials or sensitive data.
 Repository Structure
+```text
 mcp-scanner-benchmark/
 │
 ├── configs/
@@ -117,6 +119,7 @@ mcp-scanner-benchmark/
 │
 ├── .gitignore
 └── README.md
+```
 
 Team
 Team Member	Primary Responsibility
