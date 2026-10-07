@@ -121,7 +121,6 @@ mcp-scanner-benchmark/
 └── README.md
 ```
 
-Team
 Team Member	Primary Responsibility
 Guy	Lab and infrastructure
 Mohamed	Scanner execution, output parsing, cost logging
