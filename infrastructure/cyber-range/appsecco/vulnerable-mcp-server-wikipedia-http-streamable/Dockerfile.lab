@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+# This upstream server uses the MCP SDK 1.x FastMCP API; SDK 2.x removed it.
+RUN pip install --no-cache-dir "mcp<2" "httpx" "uvicorn"
+COPY . .
+
+EXPOSE 8000
+USER 10001:10001
+CMD ["python", "wikipedia-mcp.py"]
