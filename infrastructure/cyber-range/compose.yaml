@@ -90,6 +90,36 @@ services:
       retries: 5
       start_period: 20s
 
+  mcp-server-git:
+    build:
+      context: ./cve/mcp-server-git
+      dockerfile: Dockerfile
+    image: mcp-benchmark-mcp-server-git:2025.12.18
+    restart: unless-stopped
+    networks:
+      - lab
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+      - /labrepo:rw,nosuid,nodev,noexec,size=64m,uid=1000,gid=1000,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; s=socket.create_connection(('127.0.0.1',8000),3); s.close()"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
   gateway:
     image: haproxy:3.2-alpine
     restart: unless-stopped
@@ -99,6 +129,8 @@ services:
       appsecco-indirect-injection:
         condition: service_started
       appsecco-wikipedia:
+        condition: service_started
+      mcp-server-git:
         condition: service_started
     ports:
       - "127.0.0.1:13000:13000"
@@ -113,6 +145,7 @@ services:
       - "127.0.0.1:19008:19008"
       - "127.0.0.1:19009:19009"
       - "127.0.0.1:19010:19010"
+      - "127.0.0.1:19011:19011"
     networks:
       - lab
       - ingress

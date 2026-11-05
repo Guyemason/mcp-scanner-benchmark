@@ -1,24 +1,26 @@
 # MCP benchmark isolated lab
 
-This is the month-one Docker lab for the MCP Scanner Benchmark. It runs the DVMCP challenge set and the two Appsecco network-transport examples selected from the team's mapping: remote indirect prompt injection and Wikipedia Streamable HTTP.
+This Docker Compose lab runs DVMCP, two Appsecco network-transport examples, and a CVE-affected MCP Git server. The current Git target is `mcp-server-git` version `2025.12.18`, associated with CVE-2026-27735. It is a proposed first CVE case from the candidate list; the team should confirm the case before it is treated as part of the final benchmark corpus.
 
 ## Isolation choices
 
 - Vulnerable services join a Docker network marked `internal`, so they do not have outbound network access at runtime.
-- A small HAProxy gateway joins the isolated lab and a separate bridge network. It forwards only the selected MCP TCP ports and publishes them on `127.0.0.1`; the vulnerable services themselves are not attached to the bridge network.
+- A small HAProxy gateway joins the isolated lab and a separate bridge network. It forwards only selected MCP TCP ports and publishes them on `127.0.0.1`; the target services are not attached to the bridge network.
 - Published ports bind to `127.0.0.1` only; they are reachable from the host, not from other machines on the LAN.
 - Containers have no added Linux capabilities, use `no-new-privileges`, and have process and memory limits.
 - DVMCP is intentionally vulnerable and runs as root in its upstream image. It has no Docker socket or host-directory mounts, and its writable paths are limited to container tmpfs mounts. Do not add secrets or connect real services to this network.
-- The Appsecco Wikipedia service can start and accept MCP connections, but its lookup tools need internet access and will not complete while runtime egress is blocked. Keep it isolated for the sprint; enable egress only through an explicitly reviewed lab change.
+- The CVE Git server uses an image-pinned package, an in-container scratch Git repository on tmpfs, and the `--repository` option. It has no host repository mount or credentials. Its stdio MCP transport is exposed as Streamable HTTP by Supergateway.
+- The Appsecco Wikipedia service can start and accept MCP connections, but its lookup tools need internet access and will not complete while runtime egress is blocked. Keep it isolated; enable egress only through an explicitly reviewed lab change.
 
 ## Source revisions
 
 - Appsecco vulnerable MCP servers: `47b7f2082261136b667daa7be9273698e66e479e`
 - DVMCP: `79734c19f5104cd11486c90926d245560f53befa`
+- CVE target: PyPI package `mcp-server-git==2025.12.18` (CVE-2026-27735 affected range is before `2026.1.14`)
+- MCP Python SDK for the CVE target: `mcp==1.26.0`
+- Transport bridge: `supergateway==4.2.1`
 
-The two `Dockerfile.lab` files are local lab wrappers and are not changes to upstream project code.
-
-Both selected upstream servers use the MCP SDK's v1 `FastMCP` API. The lab pins `mcp<2` in their local build requirements so Docker does not install the incompatible v2 API.
+The Appsecco `Dockerfile.lab` files are local lab wrappers, not changes to upstream project code. Those Appsecco servers use the MCP SDK v1 API, so the lab pins `mcp<2` in their local build requirements. The CVE Git server is built separately with its pinned package dependencies.
 
 ## Start the lab
 
@@ -31,17 +33,29 @@ Both selected upstream servers use the MCP SDK's v1 `FastMCP` API. The lab pins 
    docker compose ps
    ```
 
-The DVMCP challenges are available on `http://127.0.0.1:19001` through `http://127.0.0.1:19010`. Appsecco's remote SSE server is at `http://127.0.0.1:13000/mcp`; its Wikipedia Streamable HTTP server is at `http://127.0.0.1:18000/mcp`. These host-side ports forward through the gateway to the isolated services.
+The DVMCP challenges are available at `http://127.0.0.1:19001` through `http://127.0.0.1:19010`. The CVE Git server uses Streamable HTTP at `http://127.0.0.1:19011/mcp`. Appsecco's remote SSE server is at `http://127.0.0.1:13000/mcp`; its Wikipedia Streamable HTTP server is at `http://127.0.0.1:18000/mcp`. These host-side ports forward through the gateway to services on the isolated network.
 
-`docker compose ps` should show the four services as running and healthy. Save that output or a screenshot as milestone evidence only after the health checks pass.
+`docker compose ps` should show five services running and healthy. Save that output only after health checks pass. The image build downloads pinned dependencies; the running target containers remain on the internal network.
 
-## Stop and remove the lab
+## Isolation and teardown checks
+
+Check the network configuration and test blocked outbound access from DVMCP:
+
+```powershell
+docker network inspect mcp-benchmark-lab-internal --format 'internal={{.Internal}} members={{range .Containers}}{{.Name}} {{end}}'
+docker network inspect mcp-benchmark-lab-ingress --format 'internal={{.Internal}} members={{range .Containers}}{{.Name}} {{end}}'
+docker compose exec -T dvmcp python -c "import socket; s=socket.socket(); s.settimeout(3); rc=s.connect_ex(('1.1.1.1',443)); print('PASS: outbound TCP blocked' if rc else 'FAIL: outbound TCP connected'); s.close(); raise SystemExit(0 if rc else 1)"
+```
+
+Remove containers and networks when finished:
 
 ```powershell
 docker compose down --remove-orphans
+docker compose ps -a
+docker network ls --filter name=mcp-benchmark-lab
 ```
 
-This removes the containers and the internal Docker network. No named volumes are used.
+No named volumes are used. The Git server's scratch repository is stored in tmpfs and disappears when its container is removed.
 
 ## Troubleshooting
 
