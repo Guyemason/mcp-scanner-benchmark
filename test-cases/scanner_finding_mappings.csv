@@ -1,0 +1,2 @@
+scanner_name,finding_name,owasp_category,notes
+snyk-agent-scan,private_data,MCP01,Potential exposure of sensitive/private data
