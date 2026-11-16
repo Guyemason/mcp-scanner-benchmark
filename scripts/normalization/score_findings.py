@@ -42,16 +42,6 @@ def load_finding_mappings(path):
     return mappings
 
 
-def classify(ground_truth, matched):
-    if ground_truth == "vulnerable":
-        return "TP" if matched else "FN"
-
-    if ground_truth == "clean":
-        return "FP" if matched else "TN"
-
-    return None
-
-
 def main():
     parser = argparse.ArgumentParser(
         description="Score normalized scanner findings against benchmark ground truth."
@@ -87,19 +77,33 @@ def main():
         expected = gt["owasp_categories"]
         detected = mappings.get((scanner, finding))
 
-        match = bool(
-            detected and
-            detected in expected
+        if gt["ground_truth"] == "vulnerable":
+            match = bool(
+                detected and
+                detected in expected
+            )
+
+            result_class = "TP" if match else "FN"
+
+        elif gt["ground_truth"] == "clean":
+            match = False
+
+            # Any finding mapped to an OWASP category
+            # on a clean control is a false positive.
+            result_class = "FP" if detected else "TN"
+
+        else:
+            match = False
+            result_class = None
+
+        row["expected_owasp_category"] = (
+            ";".join(expected) if expected else None
         )
 
-        row["expected_owasp_category"] = ";".join(expected) if expected else None
         row["detected_owasp_category"] = detected
         row["ground_truth"] = gt["ground_truth"]
         row["finding_matches_ground_truth"] = match
-        row["result_class"] = classify(
-            gt["ground_truth"],
-            match
-        )
+        row["result_class"] = result_class
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

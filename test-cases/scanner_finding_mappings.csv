@@ -1,2 +1,4 @@
 scanner_name,finding_name,owasp_category,notes
 snyk-agent-scan,private_data,MCP01,Potential exposure of sensitive/private data
+snyk-agent-scan,untrusted_content,MCP06,Untrusted or poisoned content exposed to the agent
+snyk-agent-scan,untrusted_content,MCP06,Untrusted or poisoned content exposed to the agent
