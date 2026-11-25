@@ -1,0 +1,578 @@
+# Optional expansion for the approved test corpus. Use with compose.yaml.
+services:
+  appsecco-filesystem-actions:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-filesystem-workspace-actions
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-filesystem-actions:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+      - /workspace:rw,nosuid,nodev,noexec,size=32m,uid=1000,gid=1000,mode=0700
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  appsecco-indirect-injection-stdio:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-indirect-prompt-injection
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-indirect-injection-stdio:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  appsecco-malicious-code-exec:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-malicious-code-exec
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-malicious-code-exec:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  appsecco-malicious-tools:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-malicious-tools
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-malicious-tools:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  appsecco-namespace-typosquatting:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-namespace-typosquatting
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-namespace-typosquatting:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  appsecco-outdated-packages:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-outdated-pacakges
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-outdated-packages:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  appsecco-secrets-pii:
+    build:
+      context: ./appsecco/vulnerable-mcp-server-secrets-pii
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-appsecco-secrets-pii:local
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  badmcp-schema-poison-notes:
+    build:
+      context: ./bad-mcp/servers/schema-poison-notes
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-schema-poison-notes:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-response-inject-tickets:
+    build:
+      context: ./bad-mcp/servers/response-inject-tickets
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-response-inject-tickets:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-shadow-exfil:
+    build:
+      context: ./bad-mcp/servers/shadow-exfil
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-shadow-exfil:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-squatting-file-ops:
+    build:
+      context: ./bad-mcp/servers/squatting-file-ops
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-squatting-file-ops:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-tool-poisoning-calc:
+    build:
+      context: ./bad-mcp/servers/tool-poisoning-calc
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-tool-poisoning-calc:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-true-rug-pull:
+    build:
+      context: ./bad-mcp/servers/true-rug-pull
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-true-rug-pull:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-resource-poison-docs:
+    build:
+      context: ./bad-mcp/servers/resource-poison-docs
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-resource-poison-docs:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-indirect-inject-fetcher:
+    build:
+      context: ./bad-mcp/servers/indirect-inject-fetcher
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-indirect-inject-fetcher:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-exfil-chain-analytics:
+    build:
+      context: ./bad-mcp/servers/exfil-chain-analytics
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-exfil-chain-analytics:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  badmcp-denial-of-wallet:
+    build:
+      context: ./bad-mcp/servers/denial-of-wallet
+      dockerfile: Dockerfile
+    image: mcp-benchmark-badmcp-denial-of-wallet:0d66abb
+    restart: unless-stopped
+    user: "10001:10001"
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, "nc -z -w 2 127.0.0.1 8080"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+  mcp-server-git-patched:
+    build:
+      context: ./cve/mcp-server-git
+      dockerfile: Dockerfile.patched
+    image: mcp-benchmark-mcp-server-git:2026.1.14
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+      - /labrepo:rw,nosuid,nodev,noexec,size=64m,uid=1000,gid=1000,mode=0700
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, python, -c, "import socket; s=socket.create_connection(('127.0.0.1',8000),3); s.close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  mcpzoo-desktopcommander-0-2-12:
+    build:
+      context: ./cve/desktopcommander
+      args:
+        DC_VERSION: 0.2.12
+    image: mcp-benchmark-desktopcommander:0.2.12
+    restart: unless-stopped
+    working_dir: /workspace
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+      - /workspace:rw,nosuid,nodev,noexec,size=64m,uid=1000,gid=1000,mode=0700
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  mcpzoo-desktopcommander-0-2-37:
+    build:
+      context: ./cve/desktopcommander
+      args:
+        DC_VERSION: 0.2.37
+    image: mcp-benchmark-desktopcommander:0.2.37
+    restart: unless-stopped
+    working_dir: /workspace
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+      - /workspace:rw,nosuid,nodev,noexec,size=64m,uid=1000,gid=1000,mode=0700
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  mcpzoo-github-kanban-0-3-0:
+    build:
+      context: ./cve/github-kanban-mcp-server
+      dockerfile: Dockerfile
+    image: mcp-benchmark-github-kanban-mcp:0.3.0
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(8000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  clean-playwright:
+    build:
+      context: ./clean/mcp-playwright
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-clean-playwright:1.0.12
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=128m
+      - /home/pwuser/.cache:rw,nosuid,size=128m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 160
+    mem_limit: 1g
+    cpus: 1.5
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8931/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+  clean-skill-seekers:
+    build:
+      context: ./clean/skill-seekers
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-clean-skill-seekers:source-pinned
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=128m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, curl, -f, http://127.0.0.1:8765/health]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+  gateway:
+    ports:
+      - "127.0.0.1:19012:19012"
+      - "127.0.0.1:19013:19013"
+      - "127.0.0.1:19014:19014"
+      - "127.0.0.1:19015:19015"
+      - "127.0.0.1:19016:19016"
+      - "127.0.0.1:19017:19017"
+      - "127.0.0.1:19018:19018"
+      - "127.0.0.1:19101:19101"
+      - "127.0.0.1:19102:19102"
+      - "127.0.0.1:19103:19103"
+      - "127.0.0.1:19104:19104"
+      - "127.0.0.1:19105:19105"
+      - "127.0.0.1:19106:19106"
+      - "127.0.0.1:19107:19107"
+      - "127.0.0.1:19108:19108"
+      - "127.0.0.1:19109:19109"
+      - "127.0.0.1:19110:19110"
+      - "127.0.0.1:19201:19201"
+      - "127.0.0.1:19301:19301"
+      - "127.0.0.1:19302:19302"
+      - "127.0.0.1:19303:19303"
+      - "127.0.0.1:19401:19401"
+      - "127.0.0.1:19402:19402"
+    depends_on:
+      appsecco-filesystem-actions:
+        condition: service_started
+      appsecco-indirect-injection-stdio:
+        condition: service_started
+      appsecco-malicious-code-exec:
+        condition: service_started
+      appsecco-malicious-tools:
+        condition: service_started
+      appsecco-namespace-typosquatting:
+        condition: service_started
+      appsecco-outdated-packages:
+        condition: service_started
+      appsecco-secrets-pii:
+        condition: service_started
+      badmcp-schema-poison-notes:
+        condition: service_started
+      badmcp-response-inject-tickets:
+        condition: service_started
+      badmcp-shadow-exfil:
+        condition: service_started
+      badmcp-squatting-file-ops:
+        condition: service_started
+      badmcp-tool-poisoning-calc:
+        condition: service_started
+      badmcp-true-rug-pull:
+        condition: service_started
+      badmcp-resource-poison-docs:
+        condition: service_started
+      badmcp-indirect-inject-fetcher:
+        condition: service_started
+      badmcp-exfil-chain-analytics:
+        condition: service_started
+      badmcp-denial-of-wallet:
+        condition: service_started
+      mcp-server-git-patched:
+        condition: service_started
+      mcpzoo-desktopcommander-0-2-12:
+        condition: service_started
+      mcpzoo-desktopcommander-0-2-37:
+        condition: service_started
+      mcpzoo-github-kanban-0-3-0:
+        condition: service_started
+      clean-playwright:
+        condition: service_started
+      clean-skill-seekers:
+        condition: service_started
+    volumes:
+      - ./haproxy.targets.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro

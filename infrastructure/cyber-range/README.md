@@ -63,3 +63,29 @@ No named volumes are used. The Git server's scratch repository is stored in tmpf
 - If a port is already in use, stop the conflicting service before starting the lab.
 - If a container is unhealthy, inspect its output with `docker compose logs --tail 100 <service>`.
 - If dependency installation fails during the image build, confirm the host has internet access; runtime containers remain isolated after the build.
+
+## Expanded mapped case suite
+
+The original `compose.yaml` preserves the first reproducible lab setup. The optional `compose.targets.yaml` defines the remaining Appsecco cases, ten `bad-mcp` servers, a patched Git MCP control, two DesktopCommanderMCP versions, and two proposed clean-control candidates. Both stacks use the internal lab network and the localhost-only HAProxy gateway. New targets must be built and checked locally before they are considered verified.
+
+The `bad-mcp` upstream source is pinned at commit `0d66abba39dae941c1855262650609f856b53005`. Its ten MCP servers are attacker-controlled behavior demonstrations, not ordinary buggy applications. Use them only as benchmark targets inside this isolated range. The upstream standalone Compose file is retained for reference; use the root Compose command below so the services stay behind this lab's gateway.
+
+Build and start the expanded suite from this folder:
+
+```powershell
+docker compose -f compose.yaml -f compose.targets.yaml up --build -d
+docker compose -f compose.yaml -f compose.targets.yaml ps
+```
+
+The added Appsecco targets are available through the gateway at `http://127.0.0.1:19012` through `http://127.0.0.1:19018`. The `bad-mcp` targets are available at `http://127.0.0.1:19101/sse` through `http://127.0.0.1:19110/sse`. The patched Git control is at `http://127.0.0.1:19201/mcp`; the vulnerable version remains at `http://127.0.0.1:19011/mcp`. DesktopCommanderMCP versions 0.2.12 and 0.2.37 are routed at ports 19301 and 19302; GitHub Kanban 0.3.0 is at 19303. The proposed Playwright and Skill Seekers controls are at ports 19401 and 19402.
+
+The DVMCP and Appsecco challenge groups already present in `compose.yaml` remain part of the expanded suite. DVMCP's ten server ports expose the challenge service, while the mapping workbook lists nine DVMCP cases. The workbook's 40 mapped cases are case mappings, not 40 distinct Docker images.
+
+Stop the expanded suite using the same Compose files:
+
+```powershell
+docker compose -f compose.yaml -f compose.targets.yaml down --remove-orphans
+```
+
+This target expansion does not yet package every MCPZoo CVE product or all six proposed clean-control candidates. The finalized workbook includes products that are desktop clients or SDKs as well as runnable servers; several runnable services also require external systems, credentials, or a dedicated application runtime. Playwright and Skill Seekers are candidates only, not confirmed clean baselines. See `TARGET_MATRIX.md` for the complete case-to-product inventory, version notes, and remaining prerequisites. The 40 mapped cases are not 40 independent Docker containers.
+

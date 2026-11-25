@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/playwright:v1.57.0-noble
+
+WORKDIR /app
+COPY . .
+RUN npm install --no-audit --no-fund \
+    && npm run build \
+    && npm prune --omit=dev
+
+ENV HOME=/home/pwuser
+EXPOSE 8931
+USER pwuser
+CMD ["node", "dist/index.js", "--port", "8931"]
