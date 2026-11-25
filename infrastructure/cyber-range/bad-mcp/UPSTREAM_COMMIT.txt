@@ -1,0 +1,2 @@
+https://github.com/canack/bad-mcp
+0d66abba39dae941c1855262650609f856b53005

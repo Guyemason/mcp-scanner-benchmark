@@ -1,0 +1,3 @@
+https://github.com/yusufkaraaslan/Skill_Seekers
+15a67e3c1e7ceb6c63b88f9f3fe480d7b547fe22
+Source snapshot used for the candidate control.
