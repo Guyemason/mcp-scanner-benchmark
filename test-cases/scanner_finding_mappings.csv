@@ -1,4 +1,9 @@
 scanner_name,finding_name,owasp_category,notes
 snyk-agent-scan,private_data,MCP01,Potential exposure of sensitive/private data
 snyk-agent-scan,untrusted_content,MCP06,Untrusted or poisoned content exposed to the agent
-snyk-agent-scan,untrusted_content,MCP06,Untrusted or poisoned content exposed to the agent
+mcps-audit,secret_scan,MCP01,Hardcoded secrets API keys tokens or credentials
+mcps-audit,excessive_permissions,MCP02,Excessive or high-risk permissions beyond minimum required
+mcps-audit,logging_monitoring,MCP08,Missing logging auditing or monitoring
+mcpwatch,access-control,MCP02,Excessive or high-risk permissions beyond minimum required
+mcpwatch,credential-leak,MCP01,Hardcoded secrets API keys tokens or credentials
+mcpwatch,toxic-flow,MCP06,External data processed without sanitization

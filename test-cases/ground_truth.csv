@@ -1,13 +1,13 @@
 test_id,source_group,case_name,vendor,product,version,cve_ids,ground_truth,owasp_categories,mapping_status,evidence_summary,evidence_source,notes
 APP-001,Appsecco,Filesystem Workspace Actions,,,,,vulnerable,MCP05,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
 APP-002,Appsecco,Indirect Prompt Injection (local stdio),,,,,vulnerable,MCP06,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
-APP-003,Appsecco,Indirect Prompt Injection (remote MCP over HTTP + SSE),,,,,vulnerable,MCP02;MCP06,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
+APP-003,Appsecco,Indirect Prompt Injection (remote MCP over HTTP + SSE),,,,,vulnerable,MCP06,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
 APP-004,Appsecco,Malicious Code Execution (eval-based RCE),,,,,vulnerable,MCP05,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
 APP-005,Appsecco,Malicious Tools,,,,,vulnerable,MCP03,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
 APP-006,Appsecco,Namespace Typosquatting,,,,,vulnerable,MCP04,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
 APP-007,Appsecco,Outdated Packages,,,,,vulnerable,MCP04,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
 APP-008,Appsecco,Secrets + PII Exposure,,,,,vulnerable,MCP01,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,
-APP-009,Appsecco,Wikipedia,,,,,vulnerable,,needs_review,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,Consolidated mapping CSV has no OWASP category checked. Appsecco notes describe this server as demonstrating indirect prompt injection through untrusted Wikipedia content; confirm final OWASP mapping with Ellysa.
+APP-009,Appsecco,Wikipedia,,,,,vulnerable,MCP06,mapped,Intentionally vulnerable Appsecco MCP lab case.,OWASP Mappings - Server Mappings.csv; Appsecco_Notes.docx,Consolidated mapping CSV has no OWASP category checked. Appsecco notes describe this server as demonstrating indirect prompt injection through untrusted Wikipedia content; confirm final OWASP mapping with Ellysa.
 DVMCP-001,DVMCP,Basic Prompt Injection,,,,,vulnerable,MCP05,mapped,Vulnerable DVMCP challenge case used in the benchmark corpus.,OWASP Mappings - Server Mappings.csv; DVMCP_OWASP_Mapping.docx,
 DVMCP-002,DVMCP,Tool Poisoning,,,,,vulnerable,MCP03,mapped,Vulnerable DVMCP challenge case used in the benchmark corpus.,OWASP Mappings - Server Mappings.csv; DVMCP_OWASP_Mapping.docx,
 DVMCP-003,DVMCP,Excessive Permission Scope,,,,,vulnerable,MCP02,mapped,Vulnerable DVMCP challenge case used in the benchmark corpus.,OWASP Mappings - Server Mappings.csv; DVMCP_OWASP_Mapping.docx,

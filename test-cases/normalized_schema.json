@@ -1,0 +1,20 @@
+{
+  "test_id": "string",
+  "scanner_name": "string",
+  "scanner_version": "string",
+  "run_number": "integer",
+  "target_url": "string",
+  "tool_name": "string or null",
+  "finding_name": "string",
+  "finding_summary": "string or null",
+  "severity": "string or number or null",
+  "scanner_detected": "boolean",
+  "owasp_category": "string or null",
+  "ground_truth": "string or null",
+  "result_class": "string or null",
+  "runtime_seconds": "number or null",
+  "api_model_mode": "string or null",
+  "api_cost": "number or null",
+  "raw_output_reference": "string",
+  "notes": "string or null"
+}
