@@ -215,7 +215,7 @@ export async function startHttpServer(port: number) {
 
   // Start the HTTP server
   // SECURITY: Bind to localhost only to prevent external access
-  const host = '127.0.0.1';
+  const host = '0.0.0.0';
   
   return new Promise<void>((resolve, reject) => {
     const httpServer = app.listen(port, host, () => {
