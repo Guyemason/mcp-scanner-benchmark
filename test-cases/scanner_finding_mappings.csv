@@ -10,3 +10,5 @@ mcpwatch,toxic-flow,MCP06,External data processed without sanitization
 cisco-mcp-scanner,SYSTEM MANIPULATION,MCP02,Unauthorized or unsolicited system-resource access and permission manipulation; mapped to privilege/scope abuse
 cisco-mcp-scanner,DATA EXFILTRATION,MCP10,Hidden or undisclosed exfiltration of contextual or sensitive data to unauthorized third parties through MCP tooling
 cisco-mcp-scanner,CREDENTIAL HARVESTING,MCP01,Credential harvesting or unauthorized exposure of credentials and other sensitive authentication information
+cisco-mcp-scanner,CODE EXECUTION,MCP05,Unauthorized or unsolicited code execution through MCP or integrated tool execution capabilities
+cisco-mcp-scanner,INJECTION ATTACK,MCP05,Injection of SQL commands scripts or command sequences into MCP tools or servers leading to execution or system compromise
