@@ -27,7 +27,12 @@ fi
 # streamable-http:127.0.0.1:18000/mcp
 TARGET_NO_SCHEME="${TARGET#http://}"
 TARGET_NO_SCHEME="${TARGET_NO_SCHEME#https://}"
-SNYK_TARGET="streamable-http:${TARGET_NO_SCHEME}"
+
+if [[ "$TARGET" == */sse ]]; then
+    SNYK_TARGET="sse:${TARGET_NO_SCHEME}"
+else
+    SNYK_TARGET="streamable-http:${TARGET_NO_SCHEME}"
+fi
 
 echo "Snyk Agent Scan"
 echo "Version: $SNYK_VERSION"

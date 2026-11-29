@@ -2,20 +2,27 @@
 set -u
 
 TARGET="${1:-http://127.0.0.1:18000/mcp}"
+TEST_ID="${2:-UNLABELED}"
+RUN_NUMBER="${3:-1}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-OUTPUT_DIR="$REPO_ROOT/scanner-output/cisco"
 
-mkdir -p "$OUTPUT_DIR"
+RAW_DIR="$REPO_ROOT/scanner-output/cisco/raw"
+LOG_DIR="$REPO_ROOT/scanner-output/cisco/logs"
 
-TIMESTAMP="$(date +'%Y%m%d_%H%M%S')"
-OUTPUT_FILE="$OUTPUT_DIR/cisco_${TIMESTAMP}.json"
-ERROR_FILE="$OUTPUT_DIR/cisco_${TIMESTAMP}.err"
-TIME_FILE="$OUTPUT_DIR/cisco_${TIMESTAMP}.time"
+mkdir -p "$RAW_DIR" "$LOG_DIR"
+
+SAFE_TEST_ID="$(echo "$TEST_ID" | tr '[:upper:]' '[:lower:]' | tr -d '-')"
+
+OUTPUT_FILE="$RAW_DIR/cisco_${SAFE_TEST_ID}_run${RUN_NUMBER}_raw.json"
+ERROR_FILE="$LOG_DIR/cisco_${SAFE_TEST_ID}_run${RUN_NUMBER}.err"
+TIME_FILE="$LOG_DIR/cisco_${SAFE_TEST_ID}_run${RUN_NUMBER}.time"
 
 echo "Cisco MCP Scanner"
+echo "Test ID: $TEST_ID"
 echo "Target: $TARGET"
+echo "Run: $RUN_NUMBER"
 echo "Output: $OUTPUT_FILE"
 
 if ! command -v mcp-scanner >/dev/null 2>&1; then
