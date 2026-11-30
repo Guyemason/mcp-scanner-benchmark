@@ -62,7 +62,7 @@ def normalize_snyk(raw_data, test_id, run_number, runtime, raw_reference):
                         "severity": score,
                         "scanner_detected": True,
 
-                        # Filled later from benchmark ground truth
+                        # Filled later by score_findings.py
                         "owasp_category": None,
                         "ground_truth": None,
                         "result_class": None,
@@ -76,6 +76,39 @@ def normalize_snyk(raw_data, test_id, run_number, runtime, raw_reference):
 
                     normalized.append(row)
 
+    # Important:
+    # Preserve successful scans that produced no findings.
+    # Without this placeholder row, the case disappears during aggregation.
+    #
+    # vulnerable + no finding -> FN
+    # clean + no finding      -> TN
+    if not normalized:
+        normalized.append({
+            "test_id": test_id,
+            "scanner_name": SCANNER_NAME,
+            "scanner_version": SCANNER_VERSION,
+            "run_number": run_number,
+            "target_url": None,
+            "tool_name": None,
+            "finding_name": "no_finding",
+            "finding_summary": (
+                "Snyk Agent Scan completed successfully with no findings."
+            ),
+            "severity": None,
+            "scanner_detected": False,
+
+            # Filled later by score_findings.py
+            "owasp_category": None,
+            "ground_truth": None,
+            "result_class": None,
+
+            "runtime_seconds": runtime,
+            "api_model_mode": None,
+            "api_cost": None,
+            "raw_output_reference": raw_reference,
+            "notes": "Successful scan with no reported findings."
+        })
+
     return normalized
 
 
@@ -84,22 +117,29 @@ def main():
         description="Normalize Snyk Agent Scan JSON output."
     )
 
-    parser.add_argument("input", help="Snyk raw JSON file")
+    parser.add_argument(
+        "input",
+        help="Snyk raw JSON file"
+    )
+
     parser.add_argument(
         "--test-id",
         required=True,
         help="Benchmark test case ID"
     )
+
     parser.add_argument(
         "--run-number",
         type=int,
         default=1,
         help="Benchmark run number"
     )
+
     parser.add_argument(
         "--runtime-file",
         help="Snyk .time file containing elapsed_seconds"
     )
+
     parser.add_argument(
         "-o",
         "--output",
