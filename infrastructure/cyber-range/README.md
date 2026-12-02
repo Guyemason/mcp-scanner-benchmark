@@ -90,7 +90,7 @@ docker compose -f compose.yaml -f compose.targets.yaml --profile mcpzoo-atlassia
 docker compose -f compose.yaml -f compose.targets.yaml ps mcpzoo-atlassian-0-16-0 gateway
 ```
 
-The server can expose its MCP tools without an Atlassian account, but Jira and Confluence operations need a disposable test tenant and credentials. No token or tenant URL is bundled.
+The profile sets upstream's minimal OAuth/header mode so the MCP tool catalog is available without an Atlassian account or bundled secrets. Actual Jira and Confluence operations still need a disposable test tenant and per-request credentials. No token or tenant URL is bundled. Because the server filters its tools based on service configuration, rebuild/recreate the service after changing this setting.
 
 Start Context7 (MCP endpoint `http://127.0.0.1:19310/mcp`):
 
@@ -99,7 +99,7 @@ docker compose -f compose.yaml -f compose.targets.yaml --profile mcpzoo-context7
 docker compose -f compose.yaml -f compose.targets.yaml ps mcpzoo-context7-2-2-0 gateway
 ```
 
-Context7's local HTTP service is packaged from its pinned source, but documentation lookups call the external Context7 service and will not complete with lab egress blocked. Keep that network boundary in place; use the service for source/build analysis and MCP initialization unless the team approves a separate fixture or egress design.
+Context7's local HTTP service is packaged from its pinned source, but documentation lookups call the external Context7 service and will not complete with lab egress blocked. Keep that network boundary in place; use the service for source/build analysis and MCP initialization unless the team approves a separate fixture or egress design. For CVE-2026-75130, upstream says the flaw was server-side and fixed on 2026-02-23; the npm package version is not a validated vulnerable-version boundary. See `TARGET_MATRIX.md` before treating Context7 as a vulnerable case.
 
 ### Optional Phoenix clean-control candidate
 
@@ -110,7 +110,7 @@ docker compose -f compose.yaml -f compose.targets.yaml --profile clean-phoenix u
 docker compose -f compose.yaml -f compose.targets.yaml ps clean-phoenix-db clean-phoenix gateway
 ```
 
-This is a proposed clean control, not a confirmed baseline. Build/start, MCP initialization, and a known fixture dataset still need review before using it in benchmark results.
+This is a proposed clean control, not a confirmed baseline. Healthy status and localhost port checks have been reported; MCP initialization and a known fixture dataset still need review before using it in benchmark results.
 
 Stop optional services without taking down the rest of the project:
 
@@ -120,7 +120,7 @@ docker compose -f compose.yaml -f compose.targets.yaml stop mcpzoo-context7-2-2-
 docker compose -f compose.yaml -f compose.targets.yaml stop clean-phoenix clean-phoenix-db
 ```
 
-These definitions have not been built or run yet. A TCP health check only reports that the local listener is accepting connections; it does not establish successful MCP initialization, access to an external backend, or vulnerability detection.
+Healthy status and localhost reachability have been reported for the Atlassian, Context7, and Phoenix targets. A TCP health check only reports that a local listener is accepting connections; it does not establish successful MCP initialization, access to an external backend, or vulnerability detection.
 
 The DVMCP and Appsecco challenge groups already present in `compose.yaml` remain part of the expanded suite. DVMCP's ten server ports expose the challenge service, while the mapping workbook lists nine DVMCP cases. The workbook's 40 mapped cases are case mappings, not 40 distinct Docker images.
 
@@ -131,4 +131,6 @@ docker compose -f compose.yaml -f compose.targets.yaml down --remove-orphans
 ```
 
 Pinned source snapshots are included for all 12 finalized MCPZoo products and the four remaining clean-control candidates. Several cannot be deployed as standalone network containers: Dive and 5ire are desktop hosts, the Ruby item is an SDK, GodotMCP requires the Godot engine, and Salesforce, ADX, Kubernetes, and Notion need external backends or credentials. Source availability is not runtime verification. Playwright, Skill Seekers, Phoenix, and the other proposed clean controls are candidates only, not confirmed clean baselines. See `TARGET_MATRIX.md` and `SOURCE_PROVENANCE.md` for exact source pins, case mappings, and remaining prerequisites. The 40 mapped cases are not 40 independent Docker containers.
+
+See [`SOURCE_AND_SETUP_STATUS.md`](SOURCE_AND_SETUP_STATUS.md) for the current 38/48 scanner scope, source/setup coverage by target group, and the ten source-only cases held out pending a scanner-path or safe runtime plan.
 
