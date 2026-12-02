@@ -1,0 +1,22 @@
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/app/.venv \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+COPY source/pyproject.toml source/uv.lock source/README.md ./
+COPY source/src ./src
+
+# Keep the package source in the image while installing the upstream locked
+# runtime dependencies. The exported source snapshot intentionally omits .git.
+RUN uv sync --frozen --no-dev
+
+# The exported upstream snapshot has no .git metadata. Restore the pinned
+# release value used by the upstream version module's no-VCS fallback.
+RUN sed -i 's/__version__ = "0.0.0"/__version__ = "0.16.0"/' src/mcp_atlassian/__init__.py
+
+ENV PATH="/app/.venv/bin:$PATH"
+EXPOSE 8000
+CMD ["mcp-atlassian", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000", "--path", "/mcp"]
