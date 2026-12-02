@@ -49,7 +49,13 @@ def normalize_cisco(raw_data, test_id, run_number, runtime, raw_reference):
 
         finding_name = None
 
-        if threat_names:
+        if (
+            threat_names == ["PROMPT INJECTION"]
+            and "coercive injection" in (summary or "").lower()
+            and total_findings == 1
+        ):
+            finding_name = "coercive_injection"
+        elif threat_names:
             finding_name = ", ".join(threat_names)
         elif scanner_detected:
             finding_name = "yara_finding"
