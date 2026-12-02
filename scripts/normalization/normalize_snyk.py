@@ -32,6 +32,17 @@ def read_runtime(runtime_file):
 def normalize_snyk(raw_data, test_id, run_number, runtime, raw_reference):
     normalized = []
 
+    responses = raw_data.get("scan_path_responses", [])
+
+    if not responses:
+        raise ValueError("No scan responses found; scan not scored.")
+
+    for response in responses:
+        if response.get("error"):
+            raise ValueError(
+                "Scan contains an API or execution error; scan not scored."
+            )
+
     for scan_response in raw_data.get("scan_path_responses", []):
         target = scan_response.get("path") or scan_response.get("client")
 
@@ -44,10 +55,10 @@ def normalize_snyk(raw_data, test_id, run_number, runtime, raw_reference):
                 summary = finding_data.get("evidence")
                 score = finding_data.get("score")
 
-                for tool_index in affected_tools:
+                for tool_index in (affected_tools or [None]):
                     tool_name = None
 
-                    if 0 <= tool_index < len(entities):
+                    if isinstance(tool_index, int) and 0 <= tool_index < len(entities):
                         tool_name = entities[tool_index].get("name")
 
                     row = {
@@ -71,7 +82,7 @@ def normalize_snyk(raw_data, test_id, run_number, runtime, raw_reference):
                         "api_model_mode": None,
                         "api_cost": None,
                         "raw_output_reference": raw_reference,
-                        "notes": None
+                        "notes": "Server-level finding" if tool_index is None else None
                     }
 
                     normalized.append(row)
