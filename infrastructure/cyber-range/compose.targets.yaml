@@ -459,6 +459,113 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+
+  # Optional HTTP targets. Each is isolated on the internal network and
+  # requires an explicit profile to avoid starting external integrations
+  # during the ordinary expanded-lab run.
+  mcpzoo-atlassian-0-16-0:
+    profiles: [mcpzoo-atlassian]
+    build:
+      context: ./cve/mcp-atlassian
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-mcp-atlassian:0.16.0
+    restart: unless-stopped
+    networks: [lab]
+    user: "10001:10001"
+    environment:
+      HOME: /tmp
+      XDG_CACHE_HOME: /tmp/.cache
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, python, -c, "import socket; s=socket.create_connection(('127.0.0.1',8000),3); s.close()"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  mcpzoo-context7-2-2-0:
+    profiles: [mcpzoo-context7]
+    build:
+      context: ./cve/context7
+      dockerfile: Dockerfile.lab
+    image: mcp-benchmark-context7:2.2.0
+    restart: unless-stopped
+    networks: [lab]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, node, -e, "const s=require('net').connect(3000,'127.0.0.1');s.on('connect',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  clean-phoenix-db:
+    profiles: [clean-phoenix]
+    image: postgres:16
+    restart: unless-stopped
+    networks: [lab]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: local-range-only
+      POSTGRES_DB: postgres
+    read_only: true
+    tmpfs:
+      - /var/lib/postgresql/data:rw,nosuid,size=512m
+      - /var/run/postgresql:rw,nosuid,size=16m
+      - /tmp:rw,nosuid,size=32m
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres, -d, postgres]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  clean-phoenix:
+    profiles: [clean-phoenix]
+    build:
+      context: ./clean/phoenix/source
+      dockerfile: Dockerfile
+    image: mcp-benchmark-clean-phoenix:source-pinned
+    restart: unless-stopped
+    networks: [lab]
+    depends_on:
+      clean-phoenix-db:
+        condition: service_healthy
+    environment:
+      PHOENIX_SQL_DATABASE_URL: postgresql://postgres:local-range-only@clean-phoenix-db:5432/postgres
+      HOME: /tmp
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=128m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2.0
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:6006/', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
   clean-playwright:
     build:
       context: ./clean/mcp-playwright
@@ -525,6 +632,9 @@ services:
       - "127.0.0.1:19301:19301"
       - "127.0.0.1:19302:19302"
       - "127.0.0.1:19303:19303"
+      - "127.0.0.1:19306:19306"
+      - "127.0.0.1:19310:19310"
+      - "127.0.0.1:19403:19403"
       - "127.0.0.1:19401:19401"
       - "127.0.0.1:19402:19402"
     depends_on:
