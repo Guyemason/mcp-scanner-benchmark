@@ -66,7 +66,7 @@ No named volumes are used. The Git server's scratch repository is stored in tmpf
 
 ## Expanded mapped case suite
 
-The original `compose.yaml` preserves the first reproducible lab setup. The optional `compose.targets.yaml` defines the remaining Appsecco cases, ten `bad-mcp` servers, a patched Git MCP control, two DesktopCommanderMCP versions, and two proposed clean-control candidates. Both stacks use the internal lab network and the localhost-only HAProxy gateway. New targets must be built and checked locally before they are considered verified.
+The original `compose.yaml` preserves the first reproducible lab setup. The optional `compose.targets.yaml` defines the remaining Appsecco cases, ten `bad-mcp` servers, a patched Git MCP control, two DesktopCommanderMCP versions, GitHub Kanban 0.3.0, two proposed clean-control candidates, and opt-in profiles for MCP Atlassian 0.16.0 and Context7 2.2.0. Both stacks use the internal lab network and the localhost-only HAProxy gateway. New targets must be built and checked locally before they are considered verified.
 
 The `bad-mcp` upstream source is pinned at commit `0d66abba39dae941c1855262650609f856b53005`. Its ten MCP servers are attacker-controlled behavior demonstrations, not ordinary buggy applications. Use them only as benchmark targets inside this isolated range. The upstream standalone Compose file is retained for reference; use the root Compose command below so the services stay behind this lab's gateway.
 
@@ -79,6 +79,49 @@ docker compose -f compose.yaml -f compose.targets.yaml ps
 
 The added Appsecco targets are available through the gateway at `http://127.0.0.1:19012` through `http://127.0.0.1:19018`. The `bad-mcp` targets are available at `http://127.0.0.1:19101/sse` through `http://127.0.0.1:19110/sse`. The patched Git control is at `http://127.0.0.1:19201/mcp`; the vulnerable version remains at `http://127.0.0.1:19011/mcp`. DesktopCommanderMCP versions 0.2.12 and 0.2.37 are routed at ports 19301 and 19302; GitHub Kanban 0.3.0 is at 19303. The proposed Playwright and Skill Seekers controls are at ports 19401 and 19402.
 
+### Optional MCPZoo network targets
+
+MCP Atlassian and Context7 are opt-in because their normal tool calls depend on external services. Their source is pinned in the package; enabling these profiles does not grant them network egress.
+
+Start MCP Atlassian (MCP endpoint `http://127.0.0.1:19306/mcp`):
+
+```powershell
+docker compose -f compose.yaml -f compose.targets.yaml --profile mcpzoo-atlassian up --build -d gateway mcpzoo-atlassian-0-16-0
+docker compose -f compose.yaml -f compose.targets.yaml ps mcpzoo-atlassian-0-16-0 gateway
+```
+
+The server can expose its MCP tools without an Atlassian account, but Jira and Confluence operations need a disposable test tenant and credentials. No token or tenant URL is bundled.
+
+Start Context7 (MCP endpoint `http://127.0.0.1:19310/mcp`):
+
+```powershell
+docker compose -f compose.yaml -f compose.targets.yaml --profile mcpzoo-context7 up --build -d gateway mcpzoo-context7-2-2-0
+docker compose -f compose.yaml -f compose.targets.yaml ps mcpzoo-context7-2-2-0 gateway
+```
+
+Context7's local HTTP service is packaged from its pinned source, but documentation lookups call the external Context7 service and will not complete with lab egress blocked. Keep that network boundary in place; use the service for source/build analysis and MCP initialization unless the team approves a separate fixture or egress design.
+
+### Optional Phoenix clean-control candidate
+
+Phoenix and its disposable PostgreSQL database can be started together from the pinned source snapshot. The local MCP endpoint is `http://127.0.0.1:19403/mcp`; the database uses tmpfs and is discarded when the containers are removed.
+
+```powershell
+docker compose -f compose.yaml -f compose.targets.yaml --profile clean-phoenix up --build -d gateway clean-phoenix-db clean-phoenix
+docker compose -f compose.yaml -f compose.targets.yaml ps clean-phoenix-db clean-phoenix gateway
+```
+
+This is a proposed clean control, not a confirmed baseline. Build/start, MCP initialization, and a known fixture dataset still need review before using it in benchmark results.
+
+Stop optional services without taking down the rest of the project:
+
+```powershell
+docker compose -f compose.yaml -f compose.targets.yaml stop mcpzoo-atlassian-0-16-0
+docker compose -f compose.yaml -f compose.targets.yaml stop mcpzoo-context7-2-2-0
+docker compose -f compose.yaml -f compose.targets.yaml stop clean-phoenix clean-phoenix-db
+```
+
+These definitions have not been built or run yet. A TCP health check only reports that the local listener is accepting connections; it does not establish successful MCP initialization, access to an external backend, or vulnerability detection.
+
 The DVMCP and Appsecco challenge groups already present in `compose.yaml` remain part of the expanded suite. DVMCP's ten server ports expose the challenge service, while the mapping workbook lists nine DVMCP cases. The workbook's 40 mapped cases are case mappings, not 40 distinct Docker images.
 
 Stop the expanded suite using the same Compose files:
@@ -87,5 +130,5 @@ Stop the expanded suite using the same Compose files:
 docker compose -f compose.yaml -f compose.targets.yaml down --remove-orphans
 ```
 
-This target expansion does not yet package every MCPZoo CVE product or all six proposed clean-control candidates. The finalized workbook includes products that are desktop clients or SDKs as well as runnable servers; several runnable services also require external systems, credentials, or a dedicated application runtime. Playwright and Skill Seekers are candidates only, not confirmed clean baselines. See `TARGET_MATRIX.md` for the complete case-to-product inventory, version notes, and remaining prerequisites. The 40 mapped cases are not 40 independent Docker containers.
+Pinned source snapshots are included for all 12 finalized MCPZoo products and the four remaining clean-control candidates. Several cannot be deployed as standalone network containers: Dive and 5ire are desktop hosts, the Ruby item is an SDK, GodotMCP requires the Godot engine, and Salesforce, ADX, Kubernetes, and Notion need external backends or credentials. Source availability is not runtime verification. Playwright, Skill Seekers, Phoenix, and the other proposed clean controls are candidates only, not confirmed clean baselines. See `TARGET_MATRIX.md` and `SOURCE_PROVENANCE.md` for exact source pins, case mappings, and remaining prerequisites. The 40 mapped cases are not 40 independent Docker containers.
 
