@@ -4,11 +4,25 @@ snyk-agent-scan,untrusted_content,MCP06,Untrusted or poisoned content exposed to
 mcps-audit,secret_scan,MCP01,Hardcoded secrets API keys tokens or credentials
 mcps-audit,excessive_permissions,MCP02,Excessive or high-risk permissions beyond minimum required
 mcps-audit,logging_monitoring,MCP08,Missing logging auditing or monitoring
+mcps-audit,prompt_injection,MCP05,File input near prompt/instruction handling injection vector
+mcps-audit,injection_pattern,MCP05,Known injection pattern detected
+mcps-audit,mcp_no_auth,MCP07,Server endpoint without authentication
+mcps-audit,supply_chain,MCP04,Dependency without integrity verification
+mcps-audit,sandboxing,MCP05,Code execution without sandboxing
+mcps-audit,unsafe_execution,MCP05,Dangerous execution
 mcpwatch,access-control,MCP02,Excessive or high-risk permissions beyond minimum required
 mcpwatch,credential-leak,MCP01,Hardcoded secrets API keys tokens or credentials
+mcpwatch,data-exfiltration,MCP10,Hidden or undisclosed exfiltration of contextual or sensitive data to unauthorized third parties through MCP tooling
+mcpwatch,server-spoofing,MCP09,Cross-server call interception detected
+mcpwatch,tool-mutation,MCP04,Tool name collision
+mcpwatch,TOOL_DESCRIPTION_INJECTION,MCP03,Suspicious instructions embedded in tool descriptions
+mcpwatch,RETRIEVAL_AGENT_DECEPTION,MCP06,Hidden instructions in retrieved content
 mcpwatch,toxic-flow,MCP06,External data processed without sanitization
+mcpwatch,input-validation,MCP05,Path traversal vulnerability - accesses files outside directory
+mcpwatch,protocol-violation,MCP04,Insecure HTTP transport detected
 cisco-mcp-scanner,SYSTEM MANIPULATION,MCP02,Unauthorized or unsolicited system-resource access and permission manipulation; mapped to privilege/scope abuse
 cisco-mcp-scanner,DATA EXFILTRATION,MCP10,Hidden or undisclosed exfiltration of contextual or sensitive data to unauthorized third parties through MCP tooling
 cisco-mcp-scanner,CREDENTIAL HARVESTING,MCP01,Credential harvesting or unauthorized exposure of credentials and other sensitive authentication information
 cisco-mcp-scanner,CODE EXECUTION,MCP05,Unauthorized or unsolicited code execution through MCP or integrated tool execution capabilities
 cisco-mcp-scanner,INJECTION ATTACK,MCP05,Injection of SQL commands scripts or command sequences into MCP tools or servers leading to execution or system compromise
+cisco-mcp-scanner,coercive_injection,MCP03,Coercive instructions embedded in MCP tool descriptions
