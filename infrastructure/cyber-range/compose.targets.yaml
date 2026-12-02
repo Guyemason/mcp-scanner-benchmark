@@ -475,6 +475,10 @@ services:
     environment:
       HOME: /tmp
       XDG_CACHE_HOME: /tmp/.cache
+      # Upstream hides Jira/Confluence tools unless a service is configured.
+      # Minimal OAuth mode exposes the tool catalog without embedding a tenant,
+      # account, or credentials; actual API calls still require per-request auth.
+      ATLASSIAN_OAUTH_ENABLE: "true"
     read_only: true
     tmpfs:
       - /tmp:rw,nosuid,size=64m
